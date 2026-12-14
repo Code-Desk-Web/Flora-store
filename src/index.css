@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-blush-50: #FFF9FB;
+  --color-blush-100: #FADADD;
+  --color-blush-200: #F8C8DC;
+  --color-rose-600: #C2185B;
+  --color-rose-700: #AD1457;
+  --color-ink: #2B1921;
+  --color-muted: #6E5660;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  html[dir="rtl"] {
+    font-family: "Cairo", var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display {
+    font-family: "Cairo", var(--font-display);
+  }
+}
+
+@keyframes flora-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.flora-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: flora-marquee 52s linear infinite;
+  will-change: transform;
+}
+
+.flora-marquee-wrapper:hover .flora-marquee-track,
+.flora-marquee-wrapper:focus-within .flora-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes flora-hero-from-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(52px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes flora-hero-from-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes flora-hero-btn-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.flora-hero-img-enter {
+  animation: flora-hero-from-right 1050ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.flora-hero-copy-enter {
+  animation: flora-hero-from-left 1000ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  will-change: transform, opacity;
+}
+
+.flora-hero-btn-1 {
+  animation: flora-hero-btn-in 550ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms both;
+  will-change: transform, opacity;
+}
+
+.flora-hero-btn-2 {
+  animation: flora-hero-btn-in 550ms cubic-bezier(0.22, 1, 0.36, 1) 1280ms both;
+  will-change: transform, opacity;
+}
+
+.flora-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.flora-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.flora-card-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.flora-card-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flora-marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .flora-hero-img-enter,
+  .flora-hero-copy-enter,
+  .flora-hero-btn-1,
+  .flora-hero-btn-2 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .flora-reveal,
+  .flora-card-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

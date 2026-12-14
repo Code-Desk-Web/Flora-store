@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Flora Store Dashboard</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <form id="login" class="box">
+    <h1>Flora Store</h1>
+    <label for="email" data-t="email"></label>
+    <input id="email" type="email" autocomplete="username" dir="ltr" required>
+    <label for="password" data-t="password"></label>
+    <input id="password" type="password" autocomplete="current-password" dir="ltr" required>
+    <button class="primary" data-t="signIn"></button>
+    <button type="button" class="lang link"></button>
+  </form>
+
+  <div id="panel" hidden>
+    <header>
+      <strong class="brand">Flora Store</strong>
+      <div class="actions">
+        <button class="lang"></button>
+        <button id="refresh" data-t="refresh"></button>
+        <button id="openPassword" data-t="changePassword"></button>
+        <button id="logout" data-t="logout"></button>
+      </div>
+    </header>
+    <main>
+      <div id="stats" class="stats"></div>
+      <nav>
+        <button id="tabOrders" class="active" data-t="orders"></button>
+        <button id="tabProducts" data-t="products"></button>
+      </nav>
+      <section id="ordersView">
+        <div class="toolbar">
+          <input id="search" type="search" data-ph="searchOrders">
+          <select id="filter"></select>
+        </div>
+        <div id="orders" class="grid"></div>
+      </section>
+      <section id="productsView" hidden>
+        <div class="toolbar"><button id="addProduct" class="primary" data-t="addProduct"></button></div>
+        <div id="products" class="grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="productDialog">
+    <form id="productForm" class="form">
+      <h2 data-t="product"></h2>
+      <label><span data-t="nameEn"></span><input name="name" dir="ltr" required></label>
+      <label><span data-t="nameAr"></span><input name="name_ar" dir="rtl" required></label>
+      <label><span data-t="category"></span>
+        <select name="category" id="categorySelect"></select></label>
+      <label class="newCategory" hidden><span data-t="categoryEn"></span><input name="cat_name" dir="ltr" maxlength="40"></label>
+      <label class="newCategory" hidden><span data-t="categoryAr"></span><input name="cat_name_ar" dir="rtl" maxlength="40"></label>
+      <label><span data-t="price"></span><input name="price" type="number" min="1" step="1" required></label>
+      <label><span data-t="stock"></span><input name="stock" type="number" min="0" step="1" required></label>
+      <label><span data-t="volume"></span><input name="volume" dir="ltr" placeholder="5.5 ml"></label>
+      <label><span data-t="shadeEn"></span><input name="shade" dir="ltr"></label>
+      <label><span data-t="shadeAr"></span><input name="shade_ar" dir="rtl"></label>
+      <label><span data-t="finishEn"></span><input name="finish" dir="ltr"></label>
+      <label><span data-t="finishAr"></span><input name="finish_ar" dir="rtl"></label>
+      <label class="wide"><span data-t="descEn"></span><textarea name="description" dir="ltr" rows="2"></textarea></label>
+      <label class="wide"><span data-t="descAr"></span><textarea name="description_ar" dir="rtl" rows="2"></textarea></label>
+      <label><span data-t="color"></span><input name="color" type="color" value="#f4a6c1"></label>
+      <label><span data-t="image"></span><input name="file" type="file" accept="image/*"></label>
+      <label class="check wide"><input name="active" type="checkbox" checked><span data-t="visible"></span></label>
+      <div class="buttons wide">
+        <button class="primary" data-t="save"></button>
+        <button type="button" data-close data-t="cancel"></button>
+      </div>
+      <p class="formMsg wide" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="passwordDialog">
+    <form id="passwordForm" class="form">
+      <h2 data-t="changePassword"></h2>
+      <label class="wide"><span data-t="newPassword"></span><input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+      <div class="buttons wide">
+        <button class="primary" data-t="save"></button>
+        <button type="button" data-close data-t="cancel"></button>
+      </div>
+      <p class="formMsg wide" role="alert"></p>
+    </form>
+  </dialog>
+
+  <p id="msg" role="status"></p>
+
+  <script src="/admin/translations.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/orders.js"></script>
+  <script src="/admin/products.js"></script>
+  <script>start();</script>
+</body>
+</html>

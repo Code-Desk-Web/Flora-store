@@ -1,0 +1,6 @@
+{
+  "name": "Flora Store",
+  "description": "Flora Store — Botanical-inspired lip glosses and silky blushes crafted in baby pink and deep rose tones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
