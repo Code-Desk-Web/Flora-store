@@ -33,6 +33,7 @@
       <nav>
         <button id="tabOrders" class="active" data-t="orders"></button>
         <button id="tabProducts" data-t="products"></button>
+        <button id="tabReports" data-t="reports"></button>
       </nav>
       <section id="ordersView">
         <div class="toolbar">
@@ -44,6 +45,9 @@
       <section id="productsView" hidden>
         <div class="toolbar"><button id="addProduct" class="primary" data-t="addProduct"></button></div>
         <div id="products" class="grid"></div>
+      </section>
+      <section id="reportsView" hidden>
+        <div id="reports" class="grid"></div>
       </section>
     </main>
   </div>
@@ -95,6 +99,7 @@
   <script src="/admin/admin.js"></script>
   <script src="/admin/orders.js"></script>
   <script src="/admin/products.js"></script>
+  <script src="/admin/reports.js"></script>
   <script>start();</script>
 </body>
 </html>

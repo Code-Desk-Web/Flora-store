@@ -54,6 +54,7 @@ async function save(path, body, method = 'PATCH') {
 }
 
 function renderStats() {
+  renderReports();
   const today = new Date().toDateString();
   const valid = orders.filter((o) => o.status !== 'cancelled');
   const values = [
@@ -123,8 +124,10 @@ function applyLang() {
 function showTab(name) {
   $('ordersView').hidden = name !== 'orders';
   $('productsView').hidden = name !== 'products';
+  $('reportsView').hidden = name !== 'reports';
   $('tabOrders').classList.toggle('active', name === 'orders');
   $('tabProducts').classList.toggle('active', name === 'products');
+  $('tabReports').classList.toggle('active', name === 'reports');
 }
 
 function start() {
@@ -158,6 +161,7 @@ function start() {
   document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => b.closest('dialog').close(); });
   $('tabOrders').onclick = () => showTab('orders');
   $('tabProducts').onclick = () => showTab('products');
+  $('tabReports').onclick = () => showTab('reports');
   $('refresh').onclick = loadAll;
   $('logout').onclick = logout;
   $('search').oninput = renderOrders;

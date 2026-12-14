@@ -1,6 +1,7 @@
 // نصوص لوحة التحكم
 const TEXT = {
   en: {
+    reports: 'Reports', cancelledOrders: 'Cancelled orders', productSales: 'Product sales', deliveryFees: 'Delivery fees',
     newCategory: '+ New category', categoryEn: 'Category name (English)', categoryAr: 'Category name (Arabic)',
     changePassword: 'Change password', newPassword: 'New password (8+ characters)', passwordChanged: 'Password changed ✓', searchOrders: 'Search by order number, name or phone', allStatuses: 'All statuses', addProduct: '+ Add product', product: 'Product', edit: 'Edit', cancel: 'Cancel', nameEn: 'Name (English)', nameAr: 'Name (Arabic)', category: 'Category', price: 'Price (EGP)', stock: 'Stock', volume: 'Size', shadeEn: 'Shade (English)', shadeAr: 'Shade (Arabic)', finishEn: 'Finish (English)', finishAr: 'Finish (Arabic)', descEn: 'Description (English)', descAr: 'Description (Arabic)', color: 'Shade color', image: 'Product image', hidden: 'Hidden', lowStock: 'Low stock', soldOut: 'Sold out', todayOrders: "Today's orders", newOrders: 'New orders', sales: 'Sales (not cancelled)', whatsapp: 'WhatsApp', saving: 'Saving...',
     email: 'Email', password: 'Password', signIn: 'Sign in', dashboard: 'Dashboard',
@@ -14,6 +15,7 @@ const TEXT = {
     areas: { 'port-said': 'Port Said', 'port-fouad': 'Port Fouad' },
   },
   ar: {
+    reports: 'التقارير', cancelledOrders: 'طلبات ملغية', productSales: 'مبيعات المنتجات', deliveryFees: 'رسوم التوصيل',
     newCategory: '+ قسم جديد', categoryEn: 'اسم القسم بالإنجليزي', categoryAr: 'اسم القسم بالعربي',
     changePassword: 'تغيير الباسورد', newPassword: 'الباسورد الجديد (8 حروف على الأقل)', passwordChanged: 'الباسورد اتغير ✓', searchOrders: 'ابحثي برقم الطلب أو الاسم أو الموبايل', allStatuses: 'كل الحالات', addProduct: '+ إضافة منتج', product: 'المنتج', edit: 'تعديل', cancel: 'إلغاء', nameEn: 'الاسم بالإنجليزي', nameAr: 'الاسم بالعربي', category: 'القسم', price: 'السعر (ج)', stock: 'المخزون', volume: 'الحجم', shadeEn: 'الدرجة بالإنجليزي', shadeAr: 'الدرجة بالعربي', finishEn: 'اللمسة بالإنجليزي', finishAr: 'اللمسة بالعربي', descEn: 'الوصف بالإنجليزي', descAr: 'الوصف بالعربي', color: 'لون الدرجة', image: 'صورة المنتج', hidden: 'مخفي', lowStock: 'مخزون قليل', soldOut: 'نفدت الكمية', todayOrders: 'طلبات النهارده', newOrders: 'طلبات جديدة', sales: 'المبيعات (بدون الملغي)', whatsapp: 'واتساب', saving: 'جاري الحفظ...',
     email: 'الإيميل', password: 'الباسورد', signIn: 'دخول', dashboard: 'لوحة التحكم',

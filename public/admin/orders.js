@@ -1,6 +1,13 @@
 // الطلبات: العرض والبحث والفلترة وتغيير الحالة
-const fetchOrders = () =>
-  api('/rest/v1/orders?select=*,order_items(quantity,unit_price,products(name,name_ar))&order=created_at.desc&limit=1000');
+// بيجيب كل الطلبات على دفعات، عشان التقارير تبقى كاملة
+async function fetchOrders() {
+  const all = [];
+  for (;;) {
+    const page = await api(`/rest/v1/orders?select=*,order_items(quantity,unit_price,products(name,name_ar))&order=created_at.desc&limit=1000&offset=${all.length}`);
+    all.push(...page);
+    if (page.length < 1000) return all;
+  }
+}
 
 function renderOrders() {
   const query = $('search').value.trim().toLowerCase();
