@@ -33,7 +33,7 @@ export function Hero({ lang }: HeroProps) {
               alt=""
               referrerPolicy="no-referrer"
               onError={() => setHeroImgFailed(true)}
-              className="w-full h-full object-cover object-center blur-[3px] scale-[1.04]"
+              className="w-full h-full object-cover object-center"
             />
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-[#FADADD] via-[#FFF9FB] to-[#F8C8DC]" />
@@ -41,7 +41,7 @@ export function Hero({ lang }: HeroProps) {
         </div>
         {/* Soft Blush/White Translucent Scrim for Crisp Text Contrast */}
         <div
-          className={`absolute inset-0 backdrop-blur-[2px] ${
+          className={`absolute inset-0 ${
             isRtl
               ? 'bg-gradient-to-l from-white/90 via-[#FFF9FB]/80 to-white/45'
               : 'bg-gradient-to-r from-white/90 via-[#FFF9FB]/80 to-white/45'
